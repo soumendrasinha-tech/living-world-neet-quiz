@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soumendra Sir's Biology Classes - NEET 2027 CBT Exam</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #1e293b;
+      --secondary: #2563eb;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --review: #7c3aed;
+      --bg-gray: #f8fafc;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-gray); color: #1e293b; line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand h1 { font-size: 1.4rem; font-weight: 700; }
+    .brand p { font-size: 0.85rem; opacity: 0.9; }
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* Main Grid */
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    /* Question Box */
+    .card {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--bg-gray);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .q-number { font-weight: 700; color: var(--primary); font-size: 1.1rem; }
+    .q-type { background: #eff6ff; color: var(--secondary); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+    
+    .q-text { font-size: 1.05rem; font-weight: 500; margin-bottom: 20px; white-space: pre-line; }
+
+    /* Options */
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+    .option-btn:hover { border-color: var(--secondary); background: #f0f7ff; }
+    .option-btn.selected { border-color: var(--secondary); background: #ebf5ff; font-weight: 600; }
+    .opt-prefix {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-prefix { background: var(--secondary); color: white; }
+
+    /* Control Buttons */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+    .btn-secondary { background: #f1f5f9; color: #475569; }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-warning { background: #fef3c7; color: var(--warning); }
+    .btn-warning:hover { background: #fde68a; }
+    .btn-primary { background: var(--secondary); color: white; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #15803d; }
+
+    /* Palette Sidebar */
+    .palette-card { height: fit-content; }
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.75rem;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-box { width: 14px; height: 14px; border-radius: 3px; }
+    
+    .grid-palette {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      max-height: 350px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .p-btn {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-gray);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p-btn.active { border: 2px solid var(--primary-dark); transform: scale(1.05); }
+    .p-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+    .p-btn.not-answered { background: var(--danger); color: white; border-color: var(--danger); }
+    .p-btn.marked { background: var(--review); color: white; border-color: var(--review); }
+
+    .submit-block { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 15px; }
+
+    /* Score Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal {
+      background: white;
+      border-radius: 16px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 30px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    }
+    .score-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .stat-card {
+      background: var(--bg-gray);
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .stat-val { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    .stat-lbl { font-size: 0.8rem; color: #64748b; }
+
+    .review-list { margin-top: 20px; text-align: left; }
+    .review-item { padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .badge { padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: white; }
+    .bg-corr { background: var(--success); }
+    .bg-inc { background: var(--danger); }
+    .bg-un { background: #64748b; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Soumendra Sir's Biology Classes</h1>
+      <p>Topic: The Living World | NEET 2027 CBT Mock Test</p>
+    </div>
+    <div class="timer-badge" id="timer">20:00</div>
+  </header>
+
+  <div class="container">
+    <!-- Main Exam Window -->
+    <div class="card">
+      <div class="q-header">
+        <span class="q-number" id="q-num">Question 1</span>
+        <span class="q-type" id="q-category">Statement-Based</span>
+      </div>
+      
+      <div class="q-text" id="q-text">Loading question...</div>
+
+      <div class="options" id="options-container">
+        <!-- Options injected via JS -->
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" onclick="clearResponse()">Clear Response</button>
+        <button class="btn btn-warning" onclick="markForReview()">Mark for Review</button>
+        <div>
+          <button class="btn btn-secondary" onclick="prevQuestion()">Previous</button>
+          <button class="btn btn-primary" onclick="nextQuestion()">Save & Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side Palette -->
+    <div class="card palette-card">
+      <h3 style="font-size: 1rem; margin-bottom: 12px;">Question Palette</h3>
+      
+      <div class="legend">
+        <div class="legend-item"><div class="legend-box" style="background:var(--success)"></div> Answered</div>
+        <div class="legend-item"><div class="legend-box" style="background:var(--danger)"></div> Not Answered</div>
+        <div class="legend-item"><div class="legend-box" style="background:var(--review)"></div> Marked</div>
+        <div class="legend-item"><div class="legend-box" style="background:var(--bg-gray); border:1px solid var(--border)"></div> Not Visited</div>
+      </div>
+
+      <div class="grid-palette" id="palette">
+        <!-- 30 Palette buttons injected via JS -->
+      </div>
+
+      <div class="submit-block">
+        <button class="btn btn-success" style="width: 100%;" onclick="confirmSubmit()">Submit Test</button>
+        <button class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="shareTest()">Share Test Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Modal / Report Card -->
+  <div class="modal-overlay" id="score-modal">
+    <div class="modal">
+      <h2 style="color: var(--primary); text-align: center;">Performance & Feedback Report</h2>
+      <p style="text-align: center; color: #64748b; font-size: 0.9rem;">Soumendra Sir's Biology Classes - The Living World</p>
+
+      <div class="score-summary">
+        <div class="stat-card">
+          <div class="stat-val" id="res-score">0 / 120</div>
+          <div class="stat-lbl">Total Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="res-accuracy" style="color:var(--secondary)">0%</div>
+          <div class="stat-lbl">Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="res-correct" style="color:var(--success)">0</div>
+          <div class="stat-lbl">Correct (+4)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="res-incorrect" style="color:var(--danger)">0</div>
+          <div class="stat-lbl">Incorrect (-1)</div>
+        </div>
+      </div>
+
+      <div id="feedback-text" style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.95rem; text-align: center; font-weight: 500; color: #166534;">
+        Feedback loading...
+      </div>
+
+      <h3 style="margin-bottom: 10px;">Answer Key & Detailed Solutions</h3>
+      <div class="review-list" id="solutions-list">
+        <!-- Injected via JS -->
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="location.reload()">Retake Test</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // 1-10: Statement Based
+      {
+        type: "Statement-Based",
+        text: "Statement I: Metabolism is a defining feature of all living organisms without exception.\nStatement II: Isolated metabolic reactions in vitro are living things.",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 2,
+        exp: "Metabolism is a defining feature without exception. Isolated in-vitro metabolic reactions are not living things; they are living reactions."
+      },
+      {
+        type: "Statement-Based",
+        text: "Statement I: Growth in living organisms is intrinsic, whereas non-living objects grow extrinsically.\nStatement II: Photoperiod affects reproduction in seasonal breeders, both plants and animals.",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 0,
+        exp: "Living growth comes from within (intrinsic). Photoperiod regulates seasonal breeding in both plants and animals."
+      },
+      {
+        type: "Statement-Based",
+        text: "Statement I: Binomial nomenclature was proposed by Carolus Linnaeus.\nStatement II: The first word in a biological name denotes the specific epithet while the second word denotes the genus.",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 2,
+        exp: "First word represents Genus; second word represents Specific Epithet."
+      },
+      {
+        type: "Statement-Based",
+        text: "Statement I: Systematics includes identification, nomenclature, classification, and evolutionary relationships.\nStatement II: The word 'systematics' comes from the Greek word 'Systema'.",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 2,
+        exp: "'Systema' is derived from Latin, not Greek."
+      },
+      {
+        type: "Statement-Based",
+        text: "Statement I: Consciousness is considered the defining property of living organisms.\nStatement II: Human beings are the only organisms aware of themselves (self-consciousness).",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 0,
+        exp: "Consciousness is a defining property. Self-consciousness is unique to humans."
+      },
+      {
+        type: "Statement-Based",
+        text: "Statement I: Biological names are generally in Latin and written in italics.\nStatement II: Both words in a biological name, when handwritten, are separately underlined.",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 0,
+        exp: "Both rules adhere to standard binomial nomenclature guidelines."
+      },
+      {
+        type: "Statement-Based",
+        text: "Statement I: As we go higher from species to kingdom, the number of common characteristics increases.\nStatement II: Lower the taxon, more are the characteristics that the members within the taxon share.",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 3,
+        exp: "As we go higher, common characteristics decrease, not increase."
+      },
+      {
+        type: "Statement-Based",
+        text: "Statement I: Reproduction is a defining property of all living organisms.\nStatement II: Mules, sterile worker bees, and infertile human couples do not reproduce.",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 3,
+        exp: "Reproduction cannot be a defining property because sterile organisms do not reproduce."
+      },
+      {
+        type: "Statement-Based",
+        text: "Statement I: ICBN stands for International Code for Botanical Nomenclature.\nStatement II: ICZN stands for International Code for Zoological Nomenclature.",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 0,
+        exp: "Both expansions are strictly correct according to NCERT."
+      },
+      {
+        type: "Statement-Based",
+        text: "Statement I: Solanaceae and Convolvulaceae are included in order Polymoniales based on floral characters.\nStatement II: Order Primata includes monkey, gorilla, and gibbon placed in class Mammalia along with Carnivora.",
+        options: ["Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct, Statement II is incorrect", "Statement I is incorrect, Statement II is correct"],
+        correct: 0,
+        exp: "Both taxonomic groupings accurately reflect NCERT hierarchy tables."
+      },
+
+      // 11-20: Assertion & Reasoning
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): Cellular organization of the body is the defining feature of life forms.\nReason (R): Isolated metabolic reactions in a test tube are neither living nor non-living, but living reactions.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 1,
+        exp: "Both statements are correct factual statements from NCERT, but R is not the direct cause of A."
+      },
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): Growth cannot be taken as a defining property of living organisms.\nReason (R): Non-living objects also grow if we take increase in body mass as a criterion of growth.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 0,
+        exp: "Extrinsic growth in non-living things (mountains, sand dunes) prevents growth from being a defining property."
+      },
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): Panthera leo and Panthera pardus belong to the same genus Panthera.\nReason (R): They share many common morphological features and closely related ancestry.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 0,
+        exp: "Organisms of the same genus share close morphological features and evolutionary ancestry."
+      },
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): All living organisms undergo metabolism.\nReason (R): Non-living objects exhibit metabolism when provided with suitable substrate in laboratory.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 2,
+        exp: "Non-living objects never exhibit metabolism."
+      },
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): Taxon represents a real biological object while category is an abstract theoretical term.\nReason (R): Species is the lowest basic unit of taxonomical hierarchy.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 1,
+        exp: "Both statements are true independently, but R is not the explanation for A."
+      },
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): Properties of tissues are present in constituent cells.\nReason (R): Properties of tissues arise as a result of interactions among constituent cells.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 3,
+        exp: "Properties of tissues are NOT present in constituent cells; they emerge due to cellular interaction."
+      },
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): Scientific names ensure that each organism has only one name throughout the world.\nReason (R): Scientific names are based on agreed principles described in ICBN and ICZN.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 0,
+        exp: "Universal standardization protocols (ICBN/ICZN) guarantee unique nomenclature worldwide."
+      },
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): Solanum, Datura, and Petunia are placed in family Solanaceae.\nReason (R): They are grouped based on both vegetative and reproductive characters.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 0,
+        exp: "Plant families are categorized based on vegetative and floral features."
+      },
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): Reproduction is synonymous with growth in unicellular organisms like Amoeba.\nReason (R): Increase in number of cells is considered growth in unicellular organisms.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 0,
+        exp: "In unicellular organisms, cell division leads to population increase (reproduction) and mass increase (growth) simultaneously."
+      },
+      {
+        type: "Assertion-Reasoning",
+        text: "Assertion (A): Homo sapiens is the binomial name of human beings.\nReason (R): 'sapiens' represents the generic name and 'Homo' represents the species epithet.",
+        options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is NOT the correct explanation of A", "A is true but R is false", "A is false but R is true"],
+        correct: 2,
+        exp: "'Homo' is generic name; 'sapiens' is specific epithet."
+      },
+
+      // 21-25: Case Studies
+      {
+        type: "Case Study",
+        text: "Case Study 1: A researcher discovers a novel photosynthetic microorganism in a hot spring. The organism performs metabolism, displays cellular organization, and responds to light gradients.\n\nQuestion: Which of the following properties proves that this organism is living without exception?",
+        options: ["Growth and Reproduction", "Metabolism and Cellular Organization", "Growth and Consciousness", "Reproduction and Movement"],
+        correct: 1,
+        exp: "Metabolism and cellular organization are absolute defining features without exception."
+      },
+      {
+        type: "Case Study",
+        text: "Case Study 2: A student collects three plant specimens: Mangifera indica, Solanum tuberosum, and Solanum nigrum.\n\nQuestion: Which two specimens share maximum common characters at the genus level?",
+        options: ["Mangifera indica & Solanum tuberosum", "Solanum tuberosum & Solanum nigrum", "Mangifera indica & Solanum nigrum", "All three share equal characters"],
+        correct: 1,
+        exp: "Solanum tuberosum and Solanum nigrum belong to the same genus (Solanum)."
+      },
+      {
+        type: "Case Study",
+        text: "Case Study 3: During a field trip, students observed various organisms: Housefly, Human, Mango, and Wheat.\n\nQuestion: Which pair belongs to the same division/phylum level in their respective kingdoms?",
+        options: ["Mango & Wheat (Angiospermae)", "Human & Housefly (Chordata)", "Mango & Housefly (Insecta)", "Wheat & Human (Mammalia)"],
+        correct: 0,
+        exp: "Mango and Wheat both belong to Division Angiospermae."
+      },
+      {
+        type: "Case Study",
+        text: "Case Study 4: A taxonomist studied Panthera leo (Lion), Panthera tigris (Tiger), and Felis catus (Cat).\n\nQuestion: At which taxonomic category do all three organisms converge into the same group?",
+        options: ["Genus", "Family Felidae", "Order Primata", "Species"],
+        correct: 1,
+        exp: "Panthera and Felis belong to the same family: Felidae."
+      },
+      {
+        type: "Case Study",
+        text: "Case Study 5: A synthetic biology lab constructs an artificial membrane-bound sphere containing active enzymes converting glucose to ATP outside living cells.\n\nQuestion: How should this reaction mixture be classified according to NCERT?",
+        options: ["A living organism", "A non-living reaction", "Living reaction in a non-living container", "Extrinsic growth process"],
+        correct: 2,
+        exp: "NCERT explicitly defines isolated in-vitro metabolic reactions as 'living reactions, surely not living organisms'."
+      },
+
+      // 26-30: Match the Column
+      {
+        type: "Match Column",
+        text: "Match Column I with Column II:\nColumn I: (A) Housefly, (B) Mango, (C) Wheat, (D) Man\nColumn II: (i) Homo sapiens, (ii) Musca domestica, (iii) Mangifera indica, (iv) Triticum aestivum",
+        options: ["A-ii, B-iii, C-iv, D-i", "A-i, B-ii, C-iii, D-iv", "A-iii, B-ii, C-i, D-iv", "A-ii, B-iv, C-iii, D-i"],
+        correct: 0,
+        exp: "Housefly=Musca domestica, Mango=Mangifera indica, Wheat=Triticum aestivum, Man=Homo sapiens."
+      },
+      {
+        type: "Match Column",
+        text: "Match Taxonomic Category for Housefly:\nColumn I: (A) Family, (B) Order, (C) Class, (D) Phylum\nColumn II: (i) Insecta, (ii) Muscidae, (iii) Arthropoda, (iv) Diptera",
+        options: ["A-ii, B-iv, C-i, D-iii", "A-i, B-ii, C-iii, D-iv", "A-iv, B-iii, C-ii, D-i", "A-ii, B-i, C-iv, D-iii"],
+        correct: 0,
+        exp: "Family=Muscidae, Order=Diptera, Class=Insecta, Phylum=Arthropoda."
+      },
+      {
+        type: "Match Column",
+        text: "Match Organism with Family:\nColumn I: (A) Man, (B) Housefly, (C) Mango, (D) Wheat\nColumn II: (i) Muscidae, (ii) Hominidae, (iii) Poaceae, (iv) Anacardiaceae",
+        options: ["A-ii, B-i, C-iv, D-iii", "A-i, B-ii, C-iii, D-iv", "A-ii, B-iv, C-i, D-iii", "A-iii, B-i, C-iv, D-ii"],
+        correct: 0,
+        exp: "Man=Hominidae, Housefly=Muscidae, Mango=Anacardiaceae, Wheat=Poaceae."
+      },
+      {
+        type: "Match Column",
+        text: "Match Organism with Order:\nColumn I: (A) Man, (B) Housefly, (C) Mango, (D) Wheat\nColumn II: (i) Diptera, (ii) Primata, (iii) Poales, (iv) Sapindales",
+        options: ["A-ii, B-i, C-iv, D-iii", "A-i, B-ii, C-iii, D-iv", "A-ii, B-iv, C-i, D-iii", "A-iv, B-i, C-ii, D-iii"],
+        correct: 0,
+        exp: "Man=Primata, Housefly=Diptera, Mango=Sapindales, Wheat=Poales."
+      },
+      {
+        type: "Match Column",
+        text: "Match Terms with Definition:\nColumn I: (A) Taxon, (B) Binomial Nomenclature, (C) Systematics, (D) Biodiversity\nColumn II: (i) Two-component naming, (ii) Unit of classification, (iii) Variety of life, (iv) Diversity & relationships",
+        options: ["A-ii, B-i, C-iv, D-iii", "A-i, B-ii, C-iii, D-iv", "A-iii, B-i, C-iv, D-ii", "A-ii, B-iv, C-i, D-iii"],
+        correct: 0,
+        exp: "Taxon=Unit of classification, Binomial=Two-component naming, Systematics=Diversity & relationships, Biodiversity=Variety of life."
+      }
+    ];
+
+    let currentQ = 0;
+    let userAnswers = new Array(30).fill(null);
+    let markedStatus = new Array(30).fill(false);
+    let visitedStatus = new Array(30).fill(false);
+    let timeLeft = 1200; // 20 mins
+    let timerInterval;
+
+    window.onload = function() {
+      renderPalette();
+      loadQuestion(0);
+      startTimer();
+    };
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        let m = Math.floor(timeLeft / 60);
+        let s = timeLeft % 60;
+        document.getElementById("timer").innerText = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert("Time is up! Submitting your test automatically.");
+          submitTest();
+        }
+      }, 1000);
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById("palette");
+      palette.innerHTML = "";
+      for (let i = 0; i < 30; i++) {
+        let btn = document.createElement("button");
+        btn.className = "p-btn";
+        btn.innerText = i + 1;
+        btn.onclick = () => jumpToQuestion(i);
+        
+        if (i === currentQ) btn.classList.add("active");
+        if (userAnswers[i] !== null) btn.classList.add("answered");
+        else if (markedStatus[i]) btn.classList.add("marked");
+        else if (visitedStatus[i]) btn.classList.add("not-answered");
+
+        palette.appendChild(btn);
+      }
+    }
+
+    function loadQuestion(index) {
+      currentQ = index;
+      visitedStatus[index] = true;
+      
+      document.getElementById("q-num").innerText = `Question ${index + 1} of 30`;
+      document.getElementById("q-category").innerText = questions[index].type;
+      document.getElementById("q-text").innerText = questions[index].text;
+
+      const optsContainer = document.getElementById("options-container");
+      optsContainer.innerHTML = "";
+
+      const prefixes = ["A", "B", "C", "D"];
+      questions[index].options.forEach((opt, i) => {
+        let btn = document.createElement("div");
+        btn.className = `option-btn ${userAnswers[index] === i ? 'selected' : ''}`;
+        btn.onclick = () => selectOption(i);
+        btn.innerHTML = `<div class="opt-prefix">${prefixes[i]}</div><div>${opt}</div>`;
+        optsContainer.appendChild(btn);
+      });
+
+      renderPalette();
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentQ] = optIdx;
+      loadQuestion(currentQ);
+    }
+
+    function clearResponse() {
+      userAnswers[currentQ] = null;
+      loadQuestion(currentQ);
+    }
+
+    function markForReview() {
+      markedStatus[currentQ] = !markedStatus[currentQ];
+      renderPalette();
+    }
+
+    function nextQuestion() {
+      if (currentQ < 29) loadQuestion(currentQ + 1);
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) loadQuestion(currentQ - 1);
+    }
+
+    function jumpToQuestion(idx) {
+      loadQuestion(idx);
+    }
+
+    function confirmSubmit() {
+      if (confirm("Are you sure you want to submit the exam?")) {
+        clearInterval(timerInterval);
+        submitTest();
+      }
+    }
+
+    function submitTest() {
+      let correct = 0;
+      let incorrect = 0;
+      let unattempted = 0;
+
+      questions.forEach((q, i) => {
+        if (userAnswers[i] === null) {
+          unattempted++;
+        } else if (userAnswers[i] === q.correct) {
+          correct++;
+        } else {
+          incorrect++;
+        }
+      });
+
+      let score = (correct * 4) - (incorrect * 1);
+      let attempted = correct + incorrect;
+      let accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById("res-score").innerText = `${score} / 120`;
+      document.getElementById("res-accuracy").innerText = `${accuracy}%`;
+      document.getElementById("res-correct").innerText = correct;
+      document.getElementById("res-incorrect").innerText = incorrect;
+
+      let feedback = "";
+      if (score >= 100) feedback = "🌟 Outstanding Performance! Excellent command over NCERT concepts.";
+      else if (score >= 75) feedback = "👍 Good Job! Revise the taxonomic hierarchy tables and minor exceptions.";
+      else feedback = "📚 Needs Improvement. Focus on NCERT statement lines and Assertion-Reasoning logic.";
+      
+      document.getElementById("feedback-text").innerText = feedback;
+
+      // Render solutions
+      let solHtml = "";
+      questions.forEach((q, i) => {
+        let statusBadge = "";
+        if (userAnswers[i] === null) statusBadge = `<span class="badge bg-un">Unattempted</span>`;
+        else if (userAnswers[i] === q.correct) statusBadge = `<span class="badge bg-corr">Correct (+4)</span>`;
+        else statusBadge = `<span class="badge bg-inc">Incorrect (-1)</span>`;
+
+        solHtml += `
+          <div class="review-item">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <strong>Q${i+1}: ${q.type}</strong>
+              ${statusBadge}
+            </div>
+            <p style="margin-bottom:6px;">${q.text}</p>
+            <p style="color:#16a34a; font-weight:600;">Correct Answer: ${q.options[q.correct]}</p>
+            <p style="color:#64748b; font-size:0.85rem; margin-top:2px;"><em>Explanation:</em> ${q.exp}</p>
+          </div>
+        `;
+      });
+      document.getElementById("solutions-list").innerHTML = solHtml;
+
+      document.getElementById("score-modal").style.display = "flex";
+    }
+
+    function shareTest() {
+      if (navigator.share) {
+        navigator.share({
+          title: "The Living World - NEET 2027 Mock Test",
+          text: "Take this NEET 2027 CBT Mock Test on 'The Living World' by Soumendra Sir's Biology Classes!",
+          url: window.location.href
+        });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("Test link copied to clipboard!");
+      }
+    }
+  </script>
+</body>
+</html>
